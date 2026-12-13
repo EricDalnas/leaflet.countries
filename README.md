@@ -2,9 +2,13 @@
 
 A Leaflet plugin for highlighting countries and controlling their labels on a GeoJSON map.
 
+[![Leaflet 1.x | 2.0 beta](https://img.shields.io/badge/Leaflet-1.x%20%7C%202.0%20beta-green)](https://leafletjs.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+
 ## Demo Pages
 
 - **[Simple Demo](https://ericdalnas.github.io/leaflet.countries/demo/index.html)** — World map colored by continent using Natural Earth data.
+- **[Leaflet 2.0 Demo](https://ericdalnas.github.io/leaflet.countries/demo/leaflet2.html)** — The same simple usage on Leaflet 2.0.
 - **[Manual label adjustment example](https://ericdalnas.github.io/leaflet.countries/demo/manual-labels.html)** — Manual label placement demo for countries with complex geometries.
 
 ## Browser usage
@@ -14,6 +18,21 @@ A Leaflet plugin for highlighting countries and controlling their labels on a Ge
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./vendor/leaflet.regions.js"></script>
 <script src="./src/leaflet.countries.js"></script>
+```
+
+### Leaflet 2.0
+
+Leaflet 2 is an ES module, so use its global build (`leaflet-global.js`) to keep a global `L`. The plugin works with both versions; on 2.0 use `new` instead of the removed factory functions.
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet-global.js"></script>
+<script src="./vendor/leaflet.regions.js"></script>
+<script src="./src/leaflet.countries.js"></script>
+<script>
+  const map = new L.Map('map').setView([48, 8], 5);
+  new L.CountriesLayer({ geoJsonUrl: 'countries.geojson', color: 'transparent' }).addTo(map);
+</script>
 ```
 
 ## Quick Start

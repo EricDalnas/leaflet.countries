@@ -25,6 +25,6 @@
   "keywords": ["leaflet", "countries", "geojson", "map"],
   "license": "MIT",
   "peerDependencies": {
-    "leaflet": ">=1.0.0"
+    "leaflet": "^1.9.0 || ^2.0.0-beta.1"
   }
 }
